@@ -1,0 +1,30 @@
+from tkinter import *
+
+root = Tk()
+root.title("GUI NAME")
+root.geometry("640x480")
+
+#텍스트는 줄바꿈 가능, 엔트리는 불가
+txt = Text(root, width=30, height=5)
+txt.pack()
+
+txt.insert(END, "글자를 입력하세요")
+
+e = Entry(root, width=30)
+e.pack()
+e.insert(0,"한줄만 입력해요")
+
+def btncmd():
+    
+    #내용 출력
+    print(txt.get("1.0",END)) #첫번째라인 0번째열 ~ 끝까지
+    print(e.get())
+    
+    #내용 삭제
+    txt.delete("1.0",END)
+    e.delete(0,END)
+    
+btn = Button(root, text="클릭", command=btncmd)
+btn.pack()
+
+root.mainloop()
